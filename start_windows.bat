@@ -1,5 +1,8 @@
 @echo off
-chcp 65001 >nul
+:: 設定 UTF-8 編碼
+chcp 65001 >nul 2>&1
+setlocal enabledelayedexpansion
+
 echo ========================================
 echo 本地 AI 知識庫與推理環境 - 啟動中
 echo ========================================

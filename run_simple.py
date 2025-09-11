@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# -*- coding: utf-8 -*-
 """
 簡化版本地 AI 知識庫
 直接執行即可使用
@@ -8,6 +9,11 @@ import os
 import sys
 import time
 from pathlib import Path
+
+# 設定 UTF-8 編碼
+if os.name == 'nt':  # Windows
+    os.environ['PYTHONIOENCODING'] = 'utf-8'
+    os.environ['PYTHONUTF8'] = '1'
 
 # 添加 src 目錄到 Python 路徑
 sys.path.insert(0, str(Path(__file__).parent / "src"))
