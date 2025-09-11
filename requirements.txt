@@ -1,0 +1,44 @@
+# 核心依賴
+fastapi==0.104.1
+uvicorn==0.24.0
+pydantic==2.5.0
+pyyaml==6.0.1
+python-multipart==0.0.6
+
+# 知識庫與向量資料庫
+chromadb==0.4.18
+sentence-transformers==2.2.2
+langchain==0.1.0
+langchain-community==0.0.10
+faiss-cpu==1.7.4
+
+# 文件處理
+pypdf2==3.0.1
+python-docx==1.1.0
+pandas==2.1.4
+openpyxl==3.1.2
+
+# AI 模型整合
+ollama==0.1.7
+openai==1.6.1
+requests==2.31.0
+
+# Web UI
+gradio==4.8.0
+streamlit==1.29.0
+
+# MCP 支援
+mcp==0.1.0
+
+# 檔案監控
+watchdog==3.0.0
+
+# 工具與輔助
+loguru==0.7.2
+tqdm==4.66.1
+python-dotenv==1.0.0
+aiofiles==23.2.1
+
+# CORS 支援
+fastapi-cors==0.0.6
+

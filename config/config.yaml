@@ -1,0 +1,78 @@
+# 本地 AI 知識庫系統配置檔案
+
+# 系統設定
+system:
+  name: "Local AI Knowledge Base"
+  version: "1.0.0"
+  debug: true
+  log_level: "INFO"
+  data_dir: "./data"
+
+# 知識庫設定
+knowledge_base:
+  name: "default_kb"
+  documents_dir: "./data/documents"
+  vector_db_dir: "./data/vector_db"
+  auto_sync: true
+  sync_interval: 30  # 秒
+  supported_formats: ["txt", "pdf", "docx", "csv"]
+  chunk_size: 1000
+  chunk_overlap: 200
+
+# 向量資料庫設定
+vector_db:
+  type: "chromadb"  # chromadb 或 faiss
+  collection_name: "knowledge_base"
+  embedding_model: "sentence-transformers/all-MiniLM-L6-v2"
+  distance_metric: "cosine"
+
+# AI 模型設定
+ai_model:
+  provider: "ollama"  # ollama 或 lmstudio
+  model_name: "llama3.1:8b"
+  api_base: "http://localhost:11434"
+  temperature: 0.7
+  max_tokens: 2048
+  context_window: 4096
+
+# OpenAI API 相容介面
+openai_api:
+  enabled: true
+  host: "0.0.0.0"
+  port: 8000
+  api_key: "local-ai-key"
+
+# MCP 設定
+mcp:
+  enabled: true
+  host: "localhost"
+  port: 8001
+  tools:
+    - name: "ingest_docs"
+      description: "將指定資料夾的檔案嵌入到向量資料庫"
+    - name: "query_docs"
+      description: "查詢知識庫並回傳檢索結果"
+
+# Web UI 設定
+web_ui:
+  enabled: true
+  host: "0.0.0.0"
+  port: 7860
+  theme: "default"
+  language: "zh-TW"
+  max_history: 50
+
+# RAG 設定
+rag:
+  retrieval_k: 5  # 檢索前 k 個相關文件
+  similarity_threshold: 0.7
+  rerank: false
+  response_language: "zh-TW"
+  include_source: true
+
+# 安全設定
+security:
+  cors_origins: ["*"]
+  rate_limit: 100  # 每分鐘請求數
+  max_file_size: "50MB"
+
