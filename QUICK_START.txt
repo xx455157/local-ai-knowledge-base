@@ -1,0 +1,105 @@
+Local AI Knowledge Base - Quick Start Guide
+
+========================================
+Windows Users Quick Start (Recommended)
+========================================
+
+1. Extract files to any directory
+
+2. Double-click setup_windows_fixed.bat
+   - Automatically installs all dependencies
+   - Creates necessary directories and sample files
+   - Sets up UTF-8 encoding support
+
+3. Double-click run_windows_fixed.bat
+   - Starts the Local AI Knowledge Base system
+   - Wait for system startup to complete
+
+4. Open browser and visit http://localhost:7860
+   - Use web interface for Q&A
+   - Upload and manage documents
+
+========================================
+Alternative Methods
+========================================
+
+Method 1: Simple Installation
+1. Double-click install_packages.bat
+2. Double-click start_simple.bat
+
+Method 2: Python Direct Execution
+python run_simple.py
+
+Method 3: Full Main Program
+python main.py
+
+========================================
+Usage Instructions
+========================================
+
+Document Management:
+- Place files in data\documents folder
+- Supported formats: txt, pdf, docx, csv
+- System automatically processes and indexes files
+
+Smart Q&A:
+- Enter questions in web interface
+- AI answers based on your knowledge base
+- Supports Traditional Chinese
+
+System Management:
+- View system status and statistics
+- Manual file synchronization
+- Adjust configuration settings
+
+========================================
+System Requirements
+========================================
+
+- Windows 10/11
+- Python 3.8 or higher
+- At least 4GB available memory
+- Internet connection (for package installation)
+
+========================================
+Troubleshooting
+========================================
+
+Q: Chinese characters appear garbled?
+A: Use setup_windows_fixed.bat, UTF-8 settings included
+
+Q: Python not found?
+A: Install Python first, make sure to check "Add Python to PATH"
+
+Q: Package installation failed?
+A: Check internet connection, or use domestic mirror sources
+
+Q: Port occupied?
+A: Modify web_ui.port in config\config.yaml
+
+========================================
+Technical Support
+========================================
+
+Detailed Guide: WINDOWS_INSTALL_GUIDE.md
+Bug Reports: GitHub Issues
+Contact: Submit GitHub Issue
+
+GitHub Project:
+https://github.com/xx455157/local-ai-knowledge-base
+
+========================================
+File Descriptions
+========================================
+
+setup_windows_fixed.bat  - Complete installation script (Recommended)
+run_windows_fixed.bat     - Quick startup script
+start_simple.bat          - Simplest startup script
+install_packages.bat      - Package installation only
+run_simple.py            - Python direct execution
+main.py                  - Full main program
+config\config.yaml       - System configuration file
+data\documents\          - Document storage directory
+
+========================================
+
