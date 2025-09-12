@@ -7,8 +7,12 @@ param(
 )
 
 # 設定 UTF-8 編碼
-[Console]::OutputEncoding = [System.Text.Encoding]::UTF8
-$OutputEncoding = [System.Text.Encoding]::UTF8
+try {
+    [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
+    $OutputEncoding = [System.Text.Encoding]::UTF8
+} catch {
+    # 忽略編碼設定錯誤，繼續執行
+}
 
 # 顏色輸出函數
 function Write-ColorOutput {
@@ -16,7 +20,11 @@ function Write-ColorOutput {
         [string]$Message,
         [string]$Color = "White"
     )
-    Write-Host $Message -ForegroundColor $Color
+    try {
+        Write-Host $Message -ForegroundColor $Color
+    } catch {
+        Write-Host $Message
+    }
 }
 
 function Write-Success {
