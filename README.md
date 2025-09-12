@@ -42,19 +42,25 @@
 ## 🛠️ 安裝方式
 
 ### Windows 真正一鍵安裝（推薦）
-```bash
+```powershell
 # 下載專案
 git clone https://github.com/xx455157/local-ai-knowledge-base.git
 cd local-ai-knowledge-base
 
 # 一鍵安裝（包含 Python 和所有依賴）
-one_click_install.bat
+.\Install.ps1
 ```
 
 ### Windows 簡單安裝
-```bash
+```powershell
 # 如果已有 Python
-start_simple.bat
+.\Setup.ps1
+```
+
+### Windows 啟動系統
+```powershell
+# 啟動系統
+.\Start.ps1
 ```
 
 ### Linux 安裝
@@ -91,9 +97,9 @@ web_ui:
 ## 🚀 快速開始
 
 1. **一鍵安裝**
-   ```bash
+   ```powershell
    # Windows
-   one_click_install.bat
+   .\Install.ps1
    
    # Linux
    python3 run_simple.py
@@ -114,8 +120,9 @@ web_ui:
 
 ```
 local-ai-knowledge-base/
-├── one_click_install.bat   # Windows 一鍵安裝（推薦）
-├── start_simple.bat        # Windows 簡單啟動
+├── Install.ps1             # Windows 一鍵安裝（推薦）
+├── Start.ps1               # Windows 啟動腳本
+├── Setup.ps1               # Windows 簡單設定
 ├── run_simple.py          # Python 直接執行
 ├── main.py               # 完整主程式
 ├── src/                  # 原始碼
@@ -141,13 +148,16 @@ python test_core.py
 ## 🐛 常見問題
 
 ### Q: 中文顯示亂碼？
-A: 使用 `one_click_install.bat`，已包含 UTF-8 設定
+A: 使用 `.\Install.ps1`，已包含 UTF-8 設定
 
 ### Q: 無法處理 PDF 檔案？
 A: 一鍵安裝已包含 PDF 支援，或手動安裝：`pip install pypdf2`
 
 ### Q: 埠號被佔用？
 A: 修改 `config/config.yaml` 中的 `web_ui.port`
+
+### Q: PowerShell 執行策略錯誤？
+A: 執行 `Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser`
 
 ## 📖 開發狀態
 
